@@ -1,0 +1,26 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Check</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Enter Password</h1>
+    <h2>hint: the name I gave to our fictional book</h2>
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="checkPassword()">Submit</button>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const password = document.getElementById('password').value;
+      if(password === "qara çay") {
+         window.location.href = "hello.html";
+      } else {
+        window.location.href = "404.html";
+      }
+    }
+  </script>
+</body>
+</html>

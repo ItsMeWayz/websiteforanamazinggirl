@@ -1,0 +1,273 @@
+<html>
+<head>
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe1e6, #ffb3c6);
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    body.fade-out {
+      opacity: 0;
+    }
+
+    h1 {
+      font-size: 50px;
+      color: #ff4d6d;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px #ffb3c6;
+      position: relative;
+    }
+
+    h1::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1000px;
+      height: 1000px;
+      background-image: url('images/heart.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      transform: translate(-50%, -50%);
+      opacity: 0.2;
+      z-index: -1;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    }
+
+    button {
+      padding: 18px 40px;
+      font-size: 22px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: absolute;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+      position: relative;
+    }
+
+    #no {
+      background-color: white;
+      color: #ff4d6d;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+    }
+
+    button:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+    }
+
+    .decor {
+  position: fixed;
+  width: 200px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+#gif1 {
+  bottom: 12%;
+  left: 30%;
+  transform: rotate(-20deg) scale(1.1);
+}
+
+#gif2 {
+  bottom: 65%;
+  left: 40%;
+  transform: rotate(15deg) scale(1.2);
+}
+
+#gif3 {
+  bottom: 10%;
+  left: 70%;
+  transform: rotate(-10deg) scale(1.05);
+}
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Will You Be My Valentine?</h1>
+  <img src="images/adorable.gif" class="decor mygif" id="gif1">
+  <img src="images/dancing.gif" class="decor mygif" id="gif2">
+  <img src="images/please.gif" class="decor mygif" id="gif3">
+  <button id="yes" onclick="celebrate()">Yes!!!!</button>
+  <button id="no">No</button>
+  <audio id="yesSound" src="sounds/yay.mp3" preload="auto"></audio>
+
+  <script>
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.body.classList.add('loaded');
+      }, 50);
+    });
+
+    const noBtn = document.getElementById('no');
+
+    function setRandomPosition() {
+      const rect = noBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - rect.width - 20;
+      const maxY = window.innerHeight - rect.height - 20;
+      noBtn.style.left = Math.random() * maxX + 'px';
+      noBtn.style.top = Math.random() * maxY + 'px';
+    }
+
+    setRandomPosition();
+
+    document.addEventListener('mousemove', (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const safeDistance = 120;
+
+      if (
+        e.clientX > rect.left - safeDistance &&
+        e.clientX < rect.right + safeDistance &&
+        e.clientY > rect.top - safeDistance &&
+        e.clientY < rect.bottom + safeDistance
+      ) {
+        setRandomPosition();
+      }
+    });
+
+    window.addEventListener('resize', setRandomPosition);
+
+    function celebrate() {
+  const yesSound = document.getElementById("yesSound");
+  yesSound.play();
+
+  explodeHearts();
+  rainHeartsAndConfetti();
+  sparkles();
+
+  setTimeout(() => {
+    document.body.classList.add('fade-out');
+  }, 1800);
+
+  setTimeout(() => {
+    window.location.href = "yay.html";
+  }, 3500);
+}
+
+    function explodeHearts() {
+      const yesBtn = document.getElementById("yes");
+      const rect = yesBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("particle");
+        heart.innerHTML = "❤️";
+        heart.style.left = centerX + "px";
+        heart.style.top = centerY + "px";
+        heart.style.fontSize = "24px";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 200 + 100;
+
+        heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        heart.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        heart.style.animation = "explode 1s ease-out forwards";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+
+    function rainHeartsAndConfetti() {
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("particle");
+
+        if (Math.random() > 0.5) {
+          piece.innerHTML = "💖";
+          piece.style.fontSize = Math.random() * 20 + 20 + "px";
+        } else {
+          piece.style.width = "8px";
+          piece.style.height = "8px";
+          piece.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+        }
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-20px";
+        piece.style.animation = `fall ${Math.random() * 2 + 3}s linear forwards`;
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    function sparkles() {
+      for (let i = 0; i < 25; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("particle");
+        sparkle.innerHTML = "✨";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        sparkle.style.fontSize = Math.random() * 15 + 10 + "px";
+        sparkle.style.animation = "explode 1.5s ease-out forwards";
+        sparkle.style.setProperty("--x", (Math.random() - 0.5) * 200 + "px");
+        sparkle.style.setProperty("--y", (Math.random() - 0.5) * 200 + "px");
+
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+    }
+
+  </script>
+</body>
+</html>

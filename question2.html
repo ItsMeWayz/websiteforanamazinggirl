@@ -1,0 +1,120 @@
+<html>
+    <head>
+        <title>It's about to get better</title>
+        <style>
+                  body {
+      background: linear-gradient(135deg, #ffe1e6, #ffb3c6);
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+    
+    h1 {
+      font-size: 40px;
+      color: #ff4d6d;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px #ffb3c6;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px #ffb3c6;
+    }
+
+    .button-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+    button {
+      padding: 18px 40px;
+      font-size: 22px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    #yes {
+         background-color: #ff4d6d;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+    }
+
+    #no {
+        background-color: white;
+        color: #ff4d6d;
+        box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+    }
+
+    button:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+    }
+
+    .decor {
+  position: fixed;
+  width: 250px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mygif {
+  bottom: 40%;
+  right: 18%;
+  transform: rotate(-18deg) scale(1.15);
+}
+
+    body.fade-out {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    }
+
+        </style>
+    </head>
+    <body>
+        <h1>It's going to get better!</h1>
+        <h2>Do you have an idea of what this could be?</h2>
+        <img src="images/Lovecat.gif" class="decor mygif">
+        <div class="button-container">
+        <button id="yes" onclick="goToYesPage()">Yep</button>
+        <button id="no" onclick="goToNoPage()">Nope</button>
+        </div>
+        <script>
+            window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    document.body.classList.add('loaded');
+                }, 50);
+            });
+            function goToYesPage() {
+          document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = "almostthere.html";
+        }, 800);
+        }
+            
+            function goToNoPage() {
+          document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = "almosttheree.html";
+        }, 800);
+        }
+        </script>
+    </body>
+</html>

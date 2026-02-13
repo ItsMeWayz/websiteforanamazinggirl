@@ -1,0 +1,118 @@
+<html>
+    <head>
+  <title>😎</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe1e6, #ffb3c6);
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    
+    body.loaded {
+      opacity: 1;
+    }
+    
+    h1 {
+      font-size: 50px;
+      color: #ff4d6d;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px #ffb3c6;
+    }
+
+    .heart {
+  position: fixed;
+  top: -50px;
+  width: 40px;
+  pointer-events: none;
+  z-index: 1000;
+  will-change: transform;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+    .decor {
+  position: fixed;
+  width: 220px;
+  pointer-events: none;
+  z-index: -1;
+    }
+
+  </style>
+</head>
+<body>
+    <h1>Hehehe thank youuu I love you!!!</h1>
+    <script>
+
+        window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    document.body.classList.add('loaded');
+                }, 50);
+            });
+
+            const gifSrc = 'images/catkiss.gif';
+
+function addRandomGif() {
+  const gif = document.createElement('img');
+  gif.src = gifSrc;
+  gif.classList.add('decor');
+
+  const left = Math.random() * window.innerWidth;
+  const bottom = Math.random() * window.innerHeight;
+
+  const rotate = Math.random() * 360;
+
+  gif.style.left = `${left}px`;
+  gif.style.bottom = `${bottom}px`;
+  gif.style.transform = `rotate(${rotate}deg)`;
+
+  document.body.appendChild(gif);
+}
+
+setInterval(addRandomGif, 1000);
+
+const heartSrc = 'images/heart.png';
+
+function createHeart() {
+  const heart = document.createElement('img');
+  heart.src = heartSrc;
+  heart.classList.add('heart');
+
+  const left = Math.random() * window.innerWidth;
+  heart.style.left = `${left}px`;
+
+  const rotate = Math.random() * 360;
+  heart.style.transform = `rotate(${rotate}deg)`;
+
+  const duration = Math.random() * 3 + 2;
+  heart.style.animationDuration = `${duration}s`;
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, duration * 1000);
+}
+
+setInterval(createHeart, 300);
+    </script>
+</body>
+</html>

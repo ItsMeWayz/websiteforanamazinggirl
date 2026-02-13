@@ -1,0 +1,86 @@
+<html>
+    <head>
+        <title>Hello</title>
+        <style>
+    body {
+      background: linear-gradient(135deg, #ffe1e6, #ffb3c6);
+      font-family: 'Comic Sans MS', cursive;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 40px;
+      color: #ff4d6d;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px #ffb3c6;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px #ffb3c6;
+    }
+
+    button {
+      padding: 18px 40px;
+      font-size: 22px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+    }
+
+    button:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+    }
+
+    .decor {
+  position: fixed;
+  width: 300px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gif {
+  top: 15%;
+  right: 10%;
+  transform: rotate(15deg);
+}
+
+    .fade-out {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    }
+
+    </style>
+    </head>
+    <body>
+        <h1>Hello Aisha!</h1>
+        <h2>Are you ready for the expirience?</h2>
+        <img src="images/gif.gif" class="decor gif">
+        <button id="yes" onclick="goToPage()">Yes</button>
+        <script>
+        function goToPage() {
+          document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = "question1.html";
+        }, 800);
+        }
+        </script> 
+    </body>
+</html>
